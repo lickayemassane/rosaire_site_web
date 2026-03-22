@@ -1,0 +1,280 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<style>
+  /* === CONFIGURATION DE BASE === */
+  .navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 4px 20px rgba(0, 25, 40, 0.08);
+    z-index: 1000;
+    padding: 0;
+    border-bottom: 1px solid rgba(0, 50, 80, 0.06);
+  }
+
+  .navbar-container {
+    max-width: 1320px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* Logo à gauche, menu à droite */
+    padding: 0.5rem 20px;
+    position: relative;
+  }
+
+  /* Logo */
+  .navbar-brand {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+  
+  .navbar-brand video {
+    display: block;
+    height: auto;
+    max-width: 95px;
+  }
+
+  /* Hamburger */
+  .hamburger {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.4rem;
+    color: #31357c;
+    cursor: pointer;
+  }
+
+  /* Menu principal et bouton ensemble */
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 2rem; /* Espace entre le menu et le bouton */
+  }
+
+  .nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .mobile-menu-header {
+    display: none;
+  }
+
+  /* Liens du menu */
+  .nav-menu > li > a {
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 16px;
+    padding: 0.7rem 1rem;
+    color: #1a1a1a;
+    border-radius: 12px;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  
+  .nav-menu > li > a:hover {
+    color: #31357c;
+    background: rgba(49, 53, 124, 0.04);
+  }
+
+  /* Dropdown Desktop */
+  .dropdown { 
+    position: relative; 
+  }
+  
+  .dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 12px 32px rgba(0, 30, 50, 0.14);
+    min-width: 200px;
+    list-style: none;
+    padding: 10px 0;
+    border: 1px solid rgba(0, 50, 80, 0.08);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: 0.2s;
+  }
+  
+  .dropdown:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+  
+  .dropdown-menu a {
+    display: block;
+    padding: 0.6rem 1.2rem;
+    color: #334155;
+    text-decoration: none;
+    font-size: 15px;
+  }
+  
+  .dropdown-menu a:hover { 
+    background: #f8fafc; 
+    color: #31357c; 
+  }
+
+  /* Bouton Connexion */
+  .btn-connexion {
+    display: inline-flex;
+    align-items: center;
+    background: #31357c;
+    color: #fff !important;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 0.6rem 1.35rem;
+    border-radius: 10px;
+    white-space: nowrap;
+  }
+
+  /* ===== ADAPTATION MOBILE (<= 900px) ===== */
+  @media screen and (max-width: 900px) {
+    .hamburger {
+      display: flex;
+      order: 1;
+      margin-right: 15px;
+    }
+
+    .navbar-brand {
+      order: 2;
+    }
+
+    .btn-connexion {
+      order: 3;
+      margin-left: auto;
+      padding: 0.5rem 1rem;
+      font-size: 0.9rem;
+    }
+
+    .nav-right {
+      display: contents; /* Permet au menu de sortir du flux normal */
+    }
+
+    .nav-menu {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 280px;
+      height: 100vh;
+      background: #fff;
+      flex-direction: column;
+      align-items: stretch;
+      transform: translateX(-100%);
+      transition: 0.3s;
+      box-shadow: 10px 0 30px rgba(0,0,0,0.1);
+      z-index: 1001;
+    }
+
+    .nav-menu.active { 
+      transform: translateX(0); 
+    }
+
+    .mobile-menu-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .nav-menu > li > a {
+      padding: 15px 20px;
+      border-radius: 0;
+      border-bottom: 1px solid #f9f9f9;
+    }
+
+    .dropdown-menu {
+      position: static;
+      opacity: 1;
+      visibility: visible;
+      display: none;
+      transform: none;
+      box-shadow: none;
+      background: #fcfcfc;
+      padding-left: 20px;
+    }
+
+    .dropdown.active .dropdown-menu { 
+      display: block; 
+    }
+  }
+</style>
+
+<nav class="navbar">
+  <div class="navbar-container">
+    <button class="hamburger" id="hamburger-btn">
+      <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Logo à gauche -->
+    <a href="#" class="navbar-brand">
+      <video src="{{ asset('assets/images/logo.mp4') }}" autoplay loop muted playsinline width="95"></video>
+    </a>
+
+    <!-- Tout le reste à droite (menu + bouton) -->
+    <div class="nav-right">
+      <ul class="nav-menu" id="nav-menu">
+        <li class="mobile-menu-header">
+          <strong>Menu</strong>
+          <button class="mobile-menu-close" id="close-btn" style="background:none; border:none; font-size: 1.2rem;">
+            <i class="fas fa-times"></i>
+          </button>
+        </li>
+        <li><a href="#">Accueil</a></li>
+        <li><a href="#">À propos</a></li>
+        <li class="dropdown">
+          <a href="#">Classe <i class="fas fa-chevron-down"></i></a>
+          <ul class="dropdown-menu">
+            <li><a href="#">Primaire</a></li>
+            <li><a href="#">Collège</a></li>
+            <li><a href="#">Lycée</a></li>
+          </ul>
+        </li>
+        <li><a href="#">Pédagogie</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+
+      <a href="#" class="btn-connexion">Connexion</a>
+    </div>
+  </div>
+</nav>
+
+<script>
+  const hamburger = document.getElementById('hamburger-btn');
+  const closeBtn = document.getElementById('close-btn');
+  const navMenu = document.getElementById('nav-menu');
+  const dropdowns = document.querySelectorAll('.dropdown');
+
+  hamburger.onclick = () => {
+    navMenu.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  };
+
+  closeBtn.onclick = () => {
+    navMenu.classList.remove('active');
+    document.body.style.overflow = '';
+  };
+
+  dropdowns.forEach(drop => {
+    drop.querySelector('a').onclick = (e) => {
+      if (window.innerWidth <= 900) {
+        e.preventDefault();
+        drop.classList.toggle('active');
+      }
+    };
+  });
+</script>

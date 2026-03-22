@@ -1,0 +1,411 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Hello HomeController!{% endblock %}
+
+{% block body %}
+
+
+{% include 'partials/_custom_header2.html.twig'%}
+
+   {% include 'partials/_banner.html.twig'%}
+
+
+    <!-- rts about area start -->
+    <div class="rts-about-area-two rts-section-gap">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="left-thumbnail-about-area-two">
+                        <img src="assets/images/a1.jpg" alt="about">
+                        <div class="small-image">
+                            <img src="assets/images/ab.jpg" alt="small">
+                        </div>
+                        <div class="counter-about-area">
+                            <h2 class="counter title"><span class="odometer"  >35</span>+
+                            </h2>
+                            <span>Plus de 35 ans deja </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 mt_sm--80 mt_md--80">
+                    <div class="about-inner-content-two">
+                        <div class="title-style-two left">
+                            <span class="pre">A propos</span>
+                            <h2 class="title rts-text-anime-style-1">Centre scolaire notre <br> dame de Rosaine 
+                            </h2>
+                        </div>
+                        <div class="about-between-wrapper">
+                            <p class="disc">
+                                Porttitor ornare fermentum aliquam pharetra
+                                ut facilisis gravida risus suscipit. dui feugiat
+                                fusce conubia ridiculus tristique parturient
+                                natoque vulputate risu.
+                            </p>
+                              <p class="disc">
+                                Porttitor ornare fermentum aliquam pharetra
+                                ut facilisis gravida risus suscipit. dui feugiat
+                                fusce conubia ridiculus tristique parturient
+                                natoque vulputate risu.
+                            </p>
+                              <p class="disc">
+                                Porttitor ornare fermentum aliquam pharetra
+                                ut facilisis gravida risus suscipit. dui feugiat
+                                fusce conubia ridiculus tristique parturient
+                                natoque vulputate risu.
+                            </p>
+                        </div>
+
+                         <a data-turbo="false" href="{{path('app_about')}}" class="rts-btn btn-primary">Lire la suite</a>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- rts about area end -->
+
+
+    
+
+
+  
+
+    <!-- start vedio area start -->
+    <div class="rts-vedio-area-home-6 rts-section-gapBottom">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="thumbnail-image-gallery">
+                        <img src="assets/images/59505570_1005.webp" alt="thumbnail-image">
+                        <div class="vedio-icone">
+                            <a class="video-play-button play-video popup-video" href="https://www.youtube.com/watch?v=vZE0j_WCRvI">
+                                <span></span>
+                            </a>
+                            <div class="video-overlay">
+                                <a href="#section1" class="video-overlay-close">×</a>
+                            </div>
+                        </div>
+                        <div class="vedio-title-area">
+                            <h5 style="font-size:40px" class="title" data-animation="fadeInUp" data-delay="0.1" data-duration="1.2">
+                              PROGRAMME ORIENTATION ET ACCOMPAGNEMENT
+                            </h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- <div class="bg-shape-vedio-section">
+            <img src="assets/images/gallery/bg-vedio.png" alt="bg">
+        </div> -->
+    </div>
+    <!-- start vedio area end -->
+
+
+       <!-- rts business process area start -->
+    <div class="rts-business-process-area rts-section-gap">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="business-process-hr-left-thumbnail">
+                        <img src="assets/images/ta.jpg" alt="process">
+                        <div class="right-top">
+                            <img src="assets/images/process/icon/04.svg" alt="process">
+                            <div class="information-area">
+                                <h5 class="title">98%</h5>
+                                <span>Company Growth</span>
+                            </div>
+                        </div>
+                        <div class="right-top bottom">
+                            <img src="assets/images/process/icon/04.svg" alt="process">
+                            <div class="information-area">
+                                <h5 class="title">98%</h5>
+                                <span>Company Growth</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="business-process-hr-content">
+                        <div class="title-area-between-hr">
+                            <div class="title-area-hr-left">
+                                <span class="pre">
+                                    Projets de établissements
+                                </span>
+                                <h2 class="title d-block rts-text-anime-style-1">
+                                   Une solution digitale pour simplifier et moderniser la gestion des établissements scolaires.
+                                </h2>
+                                <p class="disc">
+                                    Vehicula euismod ante dis ullamcorper quam orci facilisis, condimentum cursus mattis
+                                    tincidunt vitae porta litora, dui ridiculus enim lacinia blandit curabitur. Dui
+                                    dapibus praesent magna tempor metus facilisis proin imperdiet
+                                </p>
+                            </div>
+                        </div>
+                        <a data-turbo="false" href="{{path('app_projets_etablissements')}}" class="rts-btn btn-primary">Voir les projets</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- rts business process area end -->
+
+
+     <!-- Carousel indicateur 3 images avec flèches left/right -->
+    <div class="rts-section-gap position-relative">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="cta-carousel-wrapper position-relative">
+                        <div class="swiper mySwiper-cta-carousel">
+                            <div class="swiper-wrapper">
+                                <div class="swiper-slide">
+                                    <div class="cta-carousel-slide-inner">
+                                        <img src="{{ asset('assets/images/orig.jpeg') }}" alt="slide 1" class="cta-carousel-img">
+                                        <div class="cta-carousel-overlay"></div>
+                                        <div class="cta-carousel-caption">
+                                            <h3 class="cta-carousel-title">Site Bacongo</h3>
+                                            <p class="cta-carousel-desc">Brazzaville</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide">
+                                    <div class="cta-carousel-slide-inner">
+                                        <img src="{{ asset('assets/images/ob_872bb3_img-5097-copie-copie.jpeg') }}" alt="slide 2" class="cta-carousel-img">
+                                        <div class="cta-carousel-overlay"></div>
+                                        <div class="cta-carousel-caption">
+                                            <h3 class="cta-carousel-title">Site Bacongo</h3>
+                                            <p class="cta-carousel-desc">Brazzaville</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide">
+                                    <div class="cta-carousel-slide-inner">
+                                        <img src="{{ asset('assets/images/process/04.webp') }}" alt="slide 3" class="cta-carousel-img">
+                                        <div class="cta-carousel-overlay"></div>
+                                        <div class="cta-carousel-caption">
+                                            <h3 class="cta-carousel-title">Projets & réalisations</h3>
+                                            <p class="cta-carousel-desc">Retour sur nos projets et la croissance de l'établissement.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="swiper-pagination"></div>
+                        </div>
+                        <div class="swiper-button-next cta-carousel-next"><i class="fa-solid fa-arrow-right"></i></div>
+                        <div class="swiper-button-prev cta-carousel-prev"><i class="fa-solid fa-arrow-left"></i></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+    (function() {
+        function initCtaCarousel() {
+            if (typeof Swiper === 'undefined') return;
+            var el = document.querySelector('.mySwiper-cta-carousel');
+            if (!el || el.swiper) return;
+            new Swiper('.mySwiper-cta-carousel', {
+                slidesPerView: 1,
+                spaceBetween: 0,
+                loop: true,
+                autoplay: {
+                    delay: 10000,
+                    disableOnInteraction: false
+                },
+                pagination: { el: '.mySwiper-cta-carousel .swiper-pagination', clickable: true },
+                navigation: {
+                    nextEl: '.cta-carousel-next',
+                    prevEl: '.cta-carousel-prev'
+                }
+            });
+        }
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initCtaCarousel);
+        } else {
+            initCtaCarousel();
+        }
+        window.addEventListener('load', initCtaCarousel);
+    })();
+    </script>
+
+
+    
+ 
+
+ 
+
+    
+
+   
+
+ 
+
+
+       <div class="rts-trusted-client rts-section-gapBottom">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <div class="title-area-client-client text-center">
+                        <p class="client-title">Nos partenaires</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt--65">
+                <div class="col-lg-12">
+                    <div class="client-three-wrapper">
+                        <div class="">
+                            <img src="{{asset('assets/images/ambassade.png')}}" alt="Business_client">
+                        </div>
+                        <div class="">
+                            <img src="{{asset('assets/images/armoirie.png')}}" alt="Business_client">
+                        </div>
+                        <div class="">
+                            <img src="{{asset('assets/images/banner-partners-logos-2023_17.png')}}" alt="Business_client">
+                        </div>
+                        <div class="">
+                            <img src="{{asset('assets/images/afd.png')}}" alt="Business_client">
+                        </div>
+                        <div class="">
+                            <img src="{{asset('assets/images/unesco.png')}}" alt="Business_client">
+                        </div>
+                         
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- rts blog area start -->
+    <div class="rts-blog-area  rts-section-gapBottom">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="title-style-two center">
+                        <span class="pre">Actualité</span>
+                        <h2 class="title rts-text-anime-style-1">Recent blog post
+                        </h2>
+                    </div>
+                </div>
+            </div>
+            <div class="row g-5 mt--20">
+                <div class="col-lg-12">
+                    <div class="blog-swiper-style-one">
+                        <div class="swiper mySwiper-blog-one" dir="ltr">
+                            <div class="swiper-wrapper">
+                                <div class="swiper-slide">
+                                    <div class="single-blog-area-one without-radious">
+                                        <p>Business Solution / <span>by David Dolean</span></p>
+                                        <a href="blog-details.html">
+                                            <h4 class="title">Building a Brand That from Market Leaders</h4>
+                                        </a>
+                                        <div class="bottom-details">
+                                            <a href="blog-details.html" class="thumbnail">
+                                                <img src="assets/images/blog/11.webp" alt="blog-area">
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide">
+                                    <div class="single-blog-area-one without-radious">
+                                        <p>Business Solution / <span>by David Dolean</span></p>
+                                        <a href="blog-details.html">
+                                            <h4 class="title">Transforming Your Best Of Approach to Business</h4>
+                                        </a>
+                                        <div class="bottom-details">
+                                            <a href="blog-details.html" class="thumbnail">
+                                                <img src="assets/images/blog/12.webp" alt="blog-area">
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide">
+                                    <div class="single-blog-area-one without-radious">
+                                        <p>Business Solution / <span>by David Dolean</span></p>
+                                        <a href="blog-details.html">
+                                            <h4 class="title">The quick settle tips of the new ages exist</h4>
+                                        </a>
+                                        <div class="bottom-details">
+                                            <a href="blog-details.html" class="thumbnail">
+                                                <img src="assets/images/blog/13.webp" alt="blog-area">
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide">
+                                    <div class="single-blog-area-one without-radious">
+                                        <p>Business Solution / <span>by David Dolean</span></p>
+                                        <a href="blog-details.html">
+                                            <h4 class="title">Building a Brand That from Market Leaders</h4>
+                                        </a>
+                                        <div class="bottom-details">
+                                            <a href="blog-details.html" class="thumbnail">
+                                                <img src="assets/images/blog/11.webp" alt="blog-area">
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide">
+                                    <div class="single-blog-area-one without-radious">
+                                        <p>Business Solution / <span>by David Dolean</span></p>
+                                        <a href="blog-details.html">
+                                            <h4 class="title">Transforming Your Best Of Approach to Business</h4>
+                                        </a>
+                                        <div class="bottom-details">
+                                            <a href="blog-details.html" class="thumbnail">
+                                                <img src="assets/images/blog/12.webp" alt="blog-area">
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide">
+                                    <div class="single-blog-area-one without-radious">
+                                        <p>Business Solution / <span>by David Dolean</span></p>
+                                        <a href="blog-details.html">
+                                            <h4 class="title">The quick settle tips of the new ages exist</h4>
+                                        </a>
+                                        <div class="bottom-details">
+                                            <a href="blog-details.html" class="thumbnail">
+                                                <img src="assets/images/blog/13.webp" alt="blog-area">
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="swiper-pagination"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- rts blog area end -->
+
+    <div class="rts-cta-area-one rts-section-gapBottom">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="cta-main-area-wrapper-one bg_image">
+                        <div class="left-areas">
+                            <span class="pre">Latest Business Ideas</span>
+                            <h3 class="title">Sign Up Newsletter</h3>
+                        </div>
+                        <div class="right-area">
+                            <div class="inpur-area-main">
+                                <input type="text" placeholder="Enter Email Address">
+                                <button class="rts-btn btn-primary">Subscribe Now</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+{% include 'partials/_footer.html.twig' %}
+   
+    
+    <!-- progress area end -->
+
+{% endblock %}

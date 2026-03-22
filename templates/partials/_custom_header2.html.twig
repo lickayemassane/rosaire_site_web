@@ -1,0 +1,382 @@
+
+<style>
+  /* === RÉINITIALISATION POUR ÉVITER LES CONFLITS === */
+  .navbar,
+  .navbar * {
+    box-sizing: border-box;
+  }
+
+  /* === CONFIGURATION DE BASE === */
+  .navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 4px 20px rgba(0, 25, 40, 0.08);
+    z-index: 1000;
+    padding: 0;
+    border-bottom: 1px solid rgba(0, 50, 80, 0.06);
+  }
+
+  .navbar-container {
+    max-width: 1320px;
+    margin: 0 auto;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important; /* Logo à gauche, reste à droite sur desktop */
+    padding: 0.5rem 20px;
+    position: relative;
+    width: 100%;
+    overflow: visible;
+  }
+
+  /* Logo */
+  .navbar-brand {
+    display: flex !important;
+    align-items: center !important;
+    text-decoration: none !important;
+    flex-shrink: 0 !important;
+  }
+  
+  .navbar-brand video {
+    display: block;
+    height: auto;
+    max-width: 95px;
+  }
+
+  /* Hamburger - caché sur desktop */
+  .hamburger {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 2rem;
+    color: #31357c;
+    cursor: pointer;
+  }
+
+  /* Conteneur pour le menu ET le bouton - aligné à droite sur desktop */
+  .nav-right {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 3rem;
+    position: relative;
+    overflow: visible;
+  }
+
+  /* Menu principal */
+  .nav-menu {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.25rem;
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible;
+  }
+
+  .mobile-menu-header {
+    display: none;
+  }
+
+  /* Liens du menu */
+  .nav-menu > li > a {
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 16px;
+    padding: 0.7rem 1rem;
+    color: #1a1a1a;
+    border-radius: 12px;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  
+  .nav-menu > li > a:hover {
+    color: #31357c;
+  }
+
+  /* Dropdown Desktop */
+  .dropdown { 
+    position: relative; 
+    overflow: visible;
+  }
+  
+  .dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 12px 32px rgba(0, 30, 50, 0.14);
+    min-width: 220px;
+    list-style: none;
+    padding: 10px 0;
+    border: 1px solid rgba(0, 50, 80, 0.08);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: 0.2s;
+    z-index: 2005;
+    pointer-events: none;
+  }
+  
+  .dropdown:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    display: block;
+    pointer-events: auto;
+  }
+  
+  .dropdown-menu a {
+    display: block;
+    padding: 0.6rem 1.2rem;
+    color: #334155;
+    text-decoration: none;
+    font-size: 15px;
+  }
+  
+  .dropdown-menu a:hover { 
+    color: #31357c; 
+  }
+
+  /* Bouton Connexion */
+  .btn-connexion {
+    display: inline-flex !important;
+    align-items: center !important;
+    background: #31357c !important;
+    color: #fff !important;
+    text-decoration: none !important;
+    font-weight: 600 !important;
+    padding: 1rem 3rem !important;
+    border-radius: 50px !important;
+    white-space: nowrap !important;
+    border: none !important;
+  }
+
+  /* ===== ADAPTATION MOBILE (<= 900px) ===== */
+  @media screen and (max-width: 900px) {
+    .navbar-container {
+      justify-content: center !important; /* Centre tout sur mobile */
+      position: relative;
+    }
+
+    .hamburger {
+      display: flex !important;
+      position: absolute;
+      left: 20px; /* Positionné à gauche */
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 10;
+    }
+
+    .navbar-brand {
+      margin: 0 auto !important; /* Centre le logo */
+    }
+
+    .btn-connexion {
+      position: absolute;
+      right: 20px; /* Positionné à droite */
+      top: 50%;
+      transform: translateY(-50%);
+      padding: 1rem 3rem !important;
+      font-size: 1rem !important;
+      z-index: 10;
+    }
+
+    .nav-right {
+      display: contents !important; /* Permet au menu de sortir du flux normal */
+    }
+
+    .nav-menu {
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      width: 280px !important;
+      height: 100vh !important;
+      background: #fff !important;
+      flex-direction: column !important;
+      align-items: stretch !important;
+      transform: translateX(-100%) !important;
+      transition: transform 0.3s ease !important;
+      box-shadow: 10px 0 30px rgba(0,0,0,0.1) !important;
+      z-index: 1001 !important;
+      margin: 0 !important;
+      display: flex !important;
+    }
+
+    .nav-menu.active { 
+      transform: translateX(0) !important; 
+    }
+
+    .mobile-menu-header {
+      display: flex !important;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .nav-menu > li > a {
+      padding: 15px 20px !important;
+      border-radius: 0 !important;
+      border-bottom: 1px solid #f9f9f9;
+      width: 100%;
+    }
+
+    /* Styles dropdown mobile */
+    .dropdown-menu {
+      position: static !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+      display: none !important;
+      transform: none !important;
+      box-shadow: none !important;
+      background: #fcfcfc !important;
+      padding-left: 20px !important;
+      width: 100%;
+    }
+
+    .dropdown.active .dropdown-menu { 
+      display: block !important; 
+    }
+    
+    .dropdown > a i {
+      transition: transform 0.3s;
+    }
+    
+    .dropdown.active > a i {
+      transform: rotate(180deg);
+    }
+  }
+
+  /* Ajustement pour très petits écrans */
+  @media screen and (max-width: 480px) {
+    .btn-connexion {
+      padding: 0.9rem 2rem !important;
+      font-size: 1rem !important;
+    }
+    
+    .navbar-brand video {
+      max-width: 75px;
+    }
+  }
+</style>
+
+<nav class="navbar">
+  <div class="navbar-container">
+    <!-- Hamburger menu button (visible seulement sur mobile, positionné à gauche) -->
+    <button class="hamburger" id="hamburger-btn">
+      <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Logo - centré sur mobile, à gauche sur desktop -->
+    <a href="#" class="navbar-brand">
+      <video src="{{ asset('assets/images/logo.mp4') }}" autoplay loop muted playsinline width="95"></video>
+    </a>
+
+    <!-- Conteneur pour le menu ET le bouton (aligné à droite sur desktop) -->
+    <div class="nav-right">
+      <!-- Menu principal -->
+      <ul class="nav-menu" id="nav-menu">
+        <li class="mobile-menu-header">
+          <strong>Menu</strong>
+          <button style="border:none" class="mobile-menu-close" id="close-btn">
+            <i class="fas fa-times"></i>
+          </button>
+        </li>
+        <li><a data-turbo="false" href="{{ path('app_home') }}">Accueil</a></li>
+        <li><a data-turbo="false" href="{{ path('app_about') }}">À propos</a></li>
+        <li class="dropdown">
+          <a href="#">Classe <i class="fas fa-chevron-down"></i></a>
+          <ul class="dropdown-menu">
+            <li><a data-turbo="false" href="{{ path('app_classe_primaire') }}">Primaire</a></li>
+            <li><a data-turbo="false" href="{{ path('app_classe_college') }}">Collège</a></li>
+            <li><a data-turbo="false" href="{{ path('app_classe_lycee') }}">Lycée</a></li>
+          </ul>
+        </li>
+
+        <li class="dropdown">
+          <a href="#">Pédagogie <i class="fas fa-chevron-down"></i></a>
+          <ul class="dropdown-menu">
+            <li><a data-turbo="false" href="{{ path('app_projet_pedagogique') }}">Notre projet pedagogique</a></li>
+          </ul>
+        </li>
+
+        <li><a data-turbo="false" href="{{ path('app_contact') }}">Contact</a></li>
+      </ul>
+
+      <!-- Bouton Connexion (visible sur mobile et desktop) -->
+      <a data-turbo="false" href="{{ path('app_processus_inscription') }}" class="btn-connexion">Inscription</a>
+    </div>
+  </div>
+</nav>
+
+<script>
+  (function() {
+    function init() {
+      const hamburger = document.getElementById('hamburger-btn');
+      const closeBtn = document.getElementById('close-btn');
+      const navMenu = document.getElementById('nav-menu');
+      const dropdowns = document.querySelectorAll('.dropdown');
+      
+      if (!hamburger || !closeBtn || !navMenu) {
+        console.error('Éléments manquants dans la navbar');
+        return;
+      }
+
+      // Ouvrir le menu
+      hamburger.onclick = function(e) {
+        e.preventDefault();
+        navMenu.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      };
+
+      // Fermer le menu
+      closeBtn.onclick = function(e) {
+        e.preventDefault();
+        navMenu.classList.remove('active');
+        document.body.style.overflow = '';
+      };
+
+      // Gestion des dropdowns en mobile
+      dropdowns.forEach(drop => {
+        const link = drop.querySelector('a');
+        if (!link) return;
+
+        link.onclick = function(e) {
+          if (window.innerWidth <= 900) {
+            e.preventDefault();
+            drop.classList.toggle('active');
+            
+            // Fermer les autres dropdowns
+            dropdowns.forEach(otherDrop => {
+              if (otherDrop !== drop) {
+                otherDrop.classList.remove('active');
+              }
+            });
+          }
+        };
+      });
+
+      // Fermer le menu en cliquant en dehors
+      document.addEventListener('click', function(e) {
+        if (window.innerWidth <= 900 && navMenu.classList.contains('active')) {
+          if (!navMenu.contains(e.target) && !hamburger.contains(e.target)) {
+            navMenu.classList.remove('active');
+            document.body.style.overflow = '';
+          }
+        }
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  })();
+</script>

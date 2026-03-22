@@ -1,0 +1,65 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Collège{% endblock %}
+
+{% block body %}
+
+{% include 'partials/_custom_header2.html.twig' %}
+
+    <div class="rts-breadcrumb-area">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="title-area-left center mt-dec-blog-bread">
+                        <span class="bg-title">Collège</span>
+                        <h1 class="title rts-text-anime-style-1">
+                            Cycle collège
+                        </h1>
+                        <p class="disc">
+                            Un cycle pour consolider les acquis, gagner en autonomie et préparer l’orientation.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="rts-section-gapBottom">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-xl-8 col-lg-9 col-md-11">
+                    <article class="about-article">
+                        <div class="about-article-thumbnail">
+                            <img src="{{ asset('assets/images/orig.jpeg') }}" alt="Élèves au collège">
+                        </div>
+                        <div class="about-article-content">
+                            <h2 class="title">Description du cycle collège</h2>
+                            <p class="disc">
+                                Le collège permet aux élèves de poursuivre la construction de leurs savoirs tout en
+                                développant leur autonomie et leur sens des responsabilités. Les programmes
+                                approfondissent les disciplines du primaire et ouvrent à de nouveaux champs comme
+                                la physique-chimie ou la deuxième langue vivante.
+                            </p>
+                            <p class="disc">
+                                L’accompagnement personnalisé, les dispositifs d’aide et les projets interdisciplinaires
+                                aident chaque collégien à trouver sa méthode de travail et à se projeter vers le lycée.
+                            </p>
+                            <h3 class="title" style="margin-top: 24px;">Classes du collège</h3>
+                            <p class="disc">
+                                Le cycle collège comprend les niveaux suivants :
+                            </p>
+                            <ul class="classe-list">
+                                <li>6<sup>e</sup> – année d’accueil et de consolidation</li>
+                                <li>5<sup>e</sup> – approfondissement des apprentissages</li>
+                                <li>4<sup>e</sup> – diversification des parcours</li>
+                                <li>3<sup>e</sup> – préparation au Diplôme National du Brevet et à l’orientation</li>
+                            </ul>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}
+

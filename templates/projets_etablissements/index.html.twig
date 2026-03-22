@@ -1,0 +1,85 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Projets de établissements{% endblock %}
+
+{% block body %}
+{% include 'partials/_custom_header2.html.twig' %}
+
+    <div class="rts-breadcrumb-area">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="title-area-left center mt-dec-blog-bread">
+                        <span class="bg-title">Projets</span>
+                        <h1 class="title rts-text-anime-style-1">
+                            Projets de établissements
+                        </h1>
+                        <p class="disc">
+                            Découvrez les principaux projets portés par nos établissements pour accompagner
+                            la réussite scolaire, l’innovation pédagogique et l’ouverture citoyenne.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="shape-area">
+            <img src="{{ asset('assets/images/about/shape/01.png') }}" alt="shape" class="one">
+            <img src="{{ asset('assets/images/about/shape/02.png') }}" alt="shape" class="two">
+            <img src="{{ asset('assets/images/about/shape/03.png') }}" alt="shape" class="three">
+        </div>
+    </div>
+
+    <div class="rts-section-gapBottom">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="classe-card">
+                        <h2 class="classe-title">Projet numérique éducatif</h2>
+                        <p class="classe-disc">
+                            Déploiement d’outils numériques en classe, formation des équipes et accompagnement
+                            des élèves pour un usage responsable et efficace du digital.
+                        </p>
+                        <ul class="classe-list">
+                            <li>Équipements et tableaux interactifs</li>
+                            <li>Ateliers de compétences numériques</li>
+                            <li>Suivi pédagogique en ligne</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="classe-card">
+                        <h2 class="classe-title">Projet orientation & accompagnement</h2>
+                        <p class="classe-disc">
+                            Accompagnement personnalisé des élèves dans la construction de leur parcours
+                            scolaire et professionnel, du collège au lycée.
+                        </p>
+                        <ul class="classe-list">
+                            <li>Entretiens individuels réguliers</li>
+                            <li>Rencontres métiers et conférences</li>
+                            <li>Préparation aux choix post-bac</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="classe-card">
+                        <h2 class="classe-title">Projet citoyen & environnement</h2>
+                        <p class="classe-disc">
+                            Actions éducatives favorisant l’engagement, la solidarité et la sensibilisation
+                            au développement durable dans la vie quotidienne de l’établissement.
+                        </p>
+                        <ul class="classe-list">
+                            <li>Clubs citoyens et actions solidaires</li>
+                            <li>Projets écologiques de campus</li>
+                            <li>Partenariats associatifs locaux</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% include 'partials/_footer.html.twig' %}
+
+{% endblock %}
